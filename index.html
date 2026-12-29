@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bundle Lens · esbuild comparison</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>◈</i> Bundle Lens</strong><a href="https://github.com/xsanxxhez/bundle-lens">GitHub ↗</a></header>
+<main>
+<section><small>ESBUILD / SIZE REPORT</small>
+<h1>What changed?</h1>
+<p>Compare two esbuild metafiles. Paths stay in this tab.</p>
+<div class="actions"><label>Before <input type="file" id="before" accept=".json"></label><label>After <input type="file" id="after" accept=".json"></label><button id="reset">Load sample</button></div>
+<p id="error" role="alert"></p></section>
+<div class="grid">
+<article>
+<small id="source"></small>
+<h2 id="total"></h2><p id="range"></p>
+<hr>
+<h3>Largest changes</h3>
+<div id="rows"></div>
+<p id="foot"></p>
+</article>
+<article class="dark">
+<small>✦ &nbsp; AI CONNECT</small>
+<h2>Build review</h2>
+<p id="prompt"></p>
+<button id="preview">Run scripted demo</button>
+<button id="live">Review with AI Wallet</button>
+<p id="status" role="status">Demo runs locally. Wallet mode shares the prompt and numeric summary with your provider.</p>
+<div id="answer" aria-live="polite"></div>
+<details><summary>Inspect tool response</summary><pre id="payload"></pre></details>
+<a href="https://tensorpass.app" target="_blank" rel="noopener">Get AI Wallet ↗</a>
+</article></div>
+</main>
+<script src="app.js"></script>
+</html>
