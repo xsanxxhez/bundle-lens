@@ -1,0 +1,24 @@
+name: Check Bundle Lens
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Check initial JavaScript against 150 KiB
+        run: node cli.js baseline.json dist/initial.json 150
+      - name: Check all JavaScript including on-demand chunks
+        run: node cli.js baseline.json dist/current.json 230
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esbuild-${{ github.sha }}
+          path: dist/current.json

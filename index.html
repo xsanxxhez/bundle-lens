@@ -1,36 +1,63 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bundle Lens · esbuild comparison</title>
+<title>Bundle Lens — Build explorer</title>
 <link rel="stylesheet" href="style.css">
-<header><strong><i>◈</i> Bundle Lens</strong><a href="https://github.com/xsanxxhez/bundle-lens">GitHub ↗</a></header>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="none"><path fill="#4425de" d="M1 24 18 15 35 24 18 34Z"/><path fill="#9379ff" stroke="white" stroke-width="1.5" d="M0 18 18 8 36 18 18 28Z"/><path fill="#5c3aff" stroke="white" stroke-width="1.5" d="M0 11 18 1 36 11 18 21Z"/><path fill="white" d="M11 11 18 7 25 11 18 15Z"/></svg>Bundle Lens</div>
+<span class="divider"></span><span class="muted desktop">Performance studio</span>
+<div class="grow"></div>
+<button id="commands" title="Command palette" aria-label="Commands">⌘ K</button><button id="theme" aria-label="Toggle theme">☾</button><a href="https://github.com/xsanxxhez/bundle-lens" data-icon="github">GitHub</a>
+<button id="export" data-icon="download">Export</button>
+<button id="import" class="primary" data-icon="upload">Import builds</button>
+</nav></header>
 <main>
-<section><small>ESBUILD / SIZE REPORT</small>
-<h1>What changed?</h1>
-<p>Compare two esbuild metafiles. Paths stay in this tab.</p>
-<div class="actions"><label>Before <input type="file" id="before" accept=".json"></label><label>After <input type="file" id="after" accept=".json"></label><button id="reset">Load sample</button></div>
-<p id="error" role="alert"></p></section>
-<div class="grid">
-<article>
-<small id="source"></small>
-<h2 id="total"></h2><p id="range"></p>
-<hr>
-<h3>Largest changes</h3>
-<div id="rows"></div>
-<p id="foot"></p>
-</article>
-<article class="dark">
-<small>✦ &nbsp; AI CONNECT</small>
-<h2>Build review</h2>
-<p id="prompt"></p>
-<button id="preview">Run scripted demo</button>
-<button id="live">Review with AI Wallet</button>
-<p id="status" role="status">Demo runs locally. Wallet mode shares the prompt and numeric summary with your provider.</p>
-<div id="answer" aria-live="polite"></div>
-<details><summary>Inspect tool response</summary><pre id="payload"></pre></details>
-<a href="https://tensorpass.app" target="_blank" rel="noopener">Get AI Wallet ↗</a>
-</article></div>
+<section class="heading"><div><h1>Bundle comparison</h1>
+<p>Explore emitted JavaScript and CSS across two esbuild builds.</p></div>
+<select id="sample" aria-label="Sample comparison"><option value="0">Sample · Analytics rollout</option><option value="1">Sample · Editor cleanup</option><option value="2">Sample · Identical builds</option><option value="4">Real · Bundle Lens baseline → current</option><option value="3" hidden>Imported files</option></select></section>
+<div class="tabs" id="tabs"><button>Overview</button><button>Import graph</button><button>Optimize</button><button>Performance</button><button>GitHub PR</button><button>✦ AI agent</button></div>
+<section id="studio" hidden></section>
+<div id="overview">
+<section class="metrics panel">
+<div><small>Before</small><strong id="old"></strong><div class="rail"><i id="oldbar"></i></div></div>
+<div><small>After</small><strong id="new"></strong><div class="rail"><i id="newbar"></i></div></div>
+<div><small>Net change</small><strong id="diff"></strong><span id="counts"></span></div>
+<div><small>Size budget <button id="edit" aria-label="Edit size budget" data-icon="edit"></button></small><strong id="budget"></strong><span id="gap"></span></div>
+</section>
+<div class="workspace">
+<section class="panel map"><div class="row"><h2>Bundle map</h2><div class="grow"></div><div class="switch" id="mode"><button>Before</button><button aria-pressed="true">After</button><button>Change</button></div></div>
+<div id="tiles"></div>
+<div class="legend"><span>Added</span><span>Grew</span><span>Shrank</span><span>Unchanged</span><span>Removed</span></div>
+</section>
+<aside>
+<section class="ai panel">
+<div class="row"><h2 data-icon="spark">AI review</h2><div class="grow"></div><small>AI Connect</small></div>
+<select aria-label="Review question" id="focus"><option>What drove the change?</option><option>Will my rollbacks fit?</option><option>What did the net change hide?</option></select>
+<div id="insight"></div>
+<div class="row"><button id="preview" data-icon="play">Run scripted demo</button><button id="live" aria-label="Review with AI Wallet" data-icon="wallet">AI Wallet</button></div>
+<button id="trace" data-icon="code">Inspect tool data</button><button id="chatlink">Ask agent ↗</button>
+</section>
+<section class="panel simulator"><div class="row"><h2 data-icon="sliders">Rollback simulator</h2><div class="grow"></div><button id="clear">Reset</button></div>
+<div id="choices"></div>
+<div class="row estimate"><span>Projected size</span><b id="projection"></b></div>
+<div class="rail"><i id="projectbar"></i></div>
+<div id="margin"></div>
+</section>
+</aside>
+</div>
+<section class="panel table">
+<div class="row"><h2>Modules <span id="number"></span></h2><div class="grow"></div>
+<input type="search" id="search" placeholder="Search paths or IDs" aria-label="Search modules">
+<select id="filter" aria-label="Filter modules"><option>All modules</option><option>Changed</option><option>Added</option><option>Grew</option><option>Shrank</option><option>Removed</option><option>Unchanged</option></select></div>
+<div class="scroll"><table><thead><tr><th>Module</th><th>Status</th><th><button data-sort="old">Before</button></th><th><button data-sort="size">After</button></th><th><button data-sort="delta">|Change| ↓</button></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="pagination" class="row"><span id="range"></span><div class="grow"></div><button id="prev">Previous</button><button id="next">Next</button></div>
+</section>
+</div><footer>Bundle Lens · Raw output bytes, including shared chunks <button id="method" data-icon="info">How it works</button></footer>
 </main>
-<script src="app.js"></script>
-</html>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><div class="grow"></div><button id="close" aria-label="Close" data-icon="close"></button></div><div id="body"></div></dialog>
+<script src="fixture.js"></script><script src="app.js"></script>
+</body></html>

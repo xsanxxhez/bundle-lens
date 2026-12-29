@@ -1,10 +1,11 @@
 {
   "name": "bundle-lens",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "scripts": {
     "test": "node --test",
-    "build": "mkdir -p dist && esbuild browser.js --bundle --minify --outfile=dist/app.js && cp index.html style.css dist/",
-    "start": "npm run build && python3 -m http.server 8080 --bind 127.0.0.1 --directory dist"
+    "build": "node build.js",
+    "start": "npm run build && python3 -m http.server 8080 --bind 127.0.0.1 --directory dist",
+    "budget": "node cli.js"
   },
   "dependencies": {
     "@tensorpass/aiconnect": "^0.1.30"
